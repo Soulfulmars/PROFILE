@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>My Profile</title>
+<!-- To change the text, edit the JSON in the script tag with id="data" below. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#cfeefb;--card:rgba(255,255,255,.86);--ink:#221a3a;--mut:#4f4775;--acc:#8f6bff;--line:rgba(34,26,58,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14102f;--card:rgba(34,28,66,.88);--ink:#f1ecff;--mut:#a79fcf;--acc:#a98bff;--line:rgba(241,236,255,.22);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14102f;--card:rgba(34,28,66,.88);--ink:#f1ecff;--mut:#a79fcf;--acc:#a98bff;--line:rgba(241,236,255,.22);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;max-width:680px;margin:0 auto}
+main{padding:0 14px 40px}
+.btn,button{background:var(--acc);color:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--ink);text-decoration:none;display:inline-block;margin:0 0 0 6px}
+button.alt{background:var(--card);color:var(--ink)}
+button:active{transform:translateY(3px);box-shadow:none}
+.card{position:relative;max-width:640px;margin:8px auto 24px;padding:22px 8px;text-shadow:1px 0 var(--bg),-1px 0 var(--bg),0 1px var(--bg),0 -1px var(--bg)}
+.pill{position:absolute;top:16px;right:16px;display:flex;gap:6px;align-items:center;border:2px solid var(--ink);border-radius:20px;padding:3px 10px;font:700 12px system-ui;background:var(--card)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#2ecc71}
+.row{display:flex;justify-content:flex-start;margin-top:34px;min-height:36px}
+h1{font-size:28px;margin:12px 0 0;overflow-wrap:anywhere}
+.handle{color:var(--mut);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600}
+.box{border:0;border-top:3px dashed var(--line);padding:14px 0 4px;margin:12px 0}
+.box p{margin:0;white-space:pre-wrap}
+.k{font:700 11px system-ui;letter-spacing:.08em;color:var(--mut);margin-bottom:4px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ul{padding-left:20px;margin:6px 0 16px}
+a{color:var(--acc)}
+label{display:block;font:700 11px system-ui;letter-spacing:.08em;margin:14px 0 6px;color:var(--mut)}
+input,textarea{width:100%;font:16px system-ui,sans-serif;padding:8px;background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:8px}
+textarea{min-height:80px}
+.hint{color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+body{overflow-x:hidden}
+.card{margin-top:0}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) translateY(-3px)}75%{transform:rotate(6deg)}}
+.wig{animation:wig .3s 3;transform-origin:left center}
+#bg{position:fixed;left:0;top:0;image-rendering:pixelated;z-index:-1;pointer-events:none}
+.btn,button{text-shadow:none}
+</style>
+<style>artifact-sync,artifact-local{display:contents}#bg{position:fixed;left:0;top:0;image-rendering:pixelated;z-index:-1;pointer-events:none}
+.btn,button{text-shadow:none}
+</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
+<body>
+<canvas id="bg" width="88" height="161" style="width: 352px; height: 644px;"></canvas>
+<header class="top"><b>MY PROFILE</b><span><button class="alt" id="th" type="button">Dark / Light</button></span></header>
+<main><div id="app"></div></main>
+<script type="application/json" id="data">{"name":"JOSHUA","tagline":"DRAINED_8941","status":"Available","about":"Working, Studying, Developing Games, Learning for my Future.\n\nI'd like to relax...","skills":["Student","Programmer","Game Developer","Cat lover"],"details":[{"k":"Role","v":"Student"},{"k":"Age","v":"18"},{"k":"Timezone","v":"UTC+ 8"},{"k":"Joined","v":"2020"}],"projects":[{"title":"First Project","desc":"I'm making a roblox game for now, its a dodgeball game but local one."}],"links":[{"label":"Email me","url":"mailto: soulfulmars8941@gmail.com"},{"label":"Facebook","url":"https://www.fb.com/l/6lp1kJRRR"},{"label":"Roblox","url":""}]}</script>
+<script>
+const $=s=>document.querySelector(s);
+const load=()=>Object.assign({status:'AVAILABLE',details:[]},JSON.parse($('#data').textContent));
+let D=load();
+const isDark=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark';
+function h(tag,p,...k){const n=document.createElement(tag);for(const a in p)a=='class'?n.className=p[a]:n[a]=p[a];k.flat().forEach(c=>n.append(c));return n}
+const safe=u=>/^(https:\/\/|mailto:)/.test(u);
+let live,vis,visBox;
+function render(){const app=$('#app');app.replaceChildren();
+ live=h('span',{},'1');vis=h('span',{},'0');visBox=h('div',{hidden:true},h('div',{class:'k'},'Profile views'),vis);
+ const cell=(k,v)=>h('div',{},h('div',{class:'k'},k),v);
+ const first=D.links.find(l=>safe(l.url));
+ app.append(h('section',{class:'card'},
+  h('div',{class:'pill'},h('i',{}),D.status),
+  h('div',{class:'row'},first?h('a',{class:'btn',href:first.url,target:'_blank',rel:'noopener noreferrer'},'Contact'):''),
+  h('h1',{},D.name),h('div',{class:'handle'},'@'+D.tagline.replace(/^@/,'')),
+  h('div',{class:'chips'},D.skills.map(s=>h('span',{class:'chip'},s))),
+  h('div',{class:'box'},h('div',{class:'k'},'About me'),h('p',{},D.about)),
+  h('div',{class:'box grid'},D.details.map(d=>cell(d.k,d.v))),
+  h('div',{class:'k'},'Projects'),h('ul',{},D.projects.map(p=>h('li',{},h('b',{},p.title),p.desc?' — '+p.desc:''))),
+  h('div',{class:'k'},'Links'),h('ul',{},D.links.map(l=>h('li',{},safe(l.url)?h('a',{href:l.url,target:'_blank',rel:'noopener noreferrer'},l.label):l.label)))));}
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lerp=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f),clamp=v=>Math.max(0,Math.min(1,v));
+const PK=a=>0xff000000|(Math.round(a[2])<<16)|(Math.round(a[1])<<8)|Math.round(a[0]),H2=h=>PK(rgb(h));
+const hsh=(x,y)=>{let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
+const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=hsh(xi,yi),b=hsh(xi+1,yi),c=hsh(xi,yi+1),d=hsh(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+const NI=['#0a0a24','#101236','#181a4a','#22235e','#2e2f78'],DY=['#3e8de0','#5aa6ea','#7dbdf0','#a5d3f4','#c9e6f8'];
+const KF=[[0,NI],[5,['#14123a','#2a1d58','#4d2c70','#8a3f78','#d0607a']],[7,['#4a6ec0','#8a8cd0','#e6a0b4','#f8b880','#ffe0a0']],[10,DY],[16,DY],[18,['#4a6ec0','#9a86cc','#e8909a','#f8a060','#ffd070']],[20,['#18144a','#2a1e66','#4a2c7a','#82407e','#b44c76']],[24,NI]].map(([t,p])=>[t,p.map(rgb)]);
+const C={sw:H2('#fff6d0'),sd:H2('#9a9ccc'),dim:H2('#4a4a88'),bird:H2('#242038'),fly:H2('#e8ff8a'),flyd:H2('#7a9a3a'),lf1:H2('#d9a441'),lf2:H2('#7fc965')};
+const DT=[[0,0,0],[20,48,36],[32,82,62],[46,112,82],[74,146,98],[128,176,92],[190,212,112]],NT=[[0,0,0],[6,14,20],[10,26,32],[16,40,46],[26,58,62],[42,84,84],[74,112,108]];
+const DF=[[0,0,0],[46,106,76],[34,86,60],[64,130,84],[22,62,46],[78,136,96]],NF=[[0,0,0],[10,24,32],[8,20,28],[16,36,40],[5,12,18],[20,44,50]];
+const DG=[[0,0,0],[104,208,76],[74,176,62],[58,148,56],[44,118,48],[84,170,70]],NG=[[0,0,0],[26,64,58],[20,52,50],[16,44,44],[12,34,38],[22,56,54]];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,BG={ck:12,pck:12,dark:0,diff:0,adv:0,flip:-1,t:0,gust:0,gt:4,wind:.2,birds:[],leaves:[],shoot:null,bt:5,st:15,last:0,dirty:1};
+const theme=d=>{document.documentElement.dataset.theme=d?'dark':'light'};
+function bgSize(){const cv=$('#bg'),S=3,SC=6/S,w=Math.ceil(innerWidth/S),H=Math.ceil(innerHeight/S);cv.width=w;cv.height=H;cv.style.width=w*S+'px';cv.style.height=H*S+'px';
+ const x=cv.getContext('2d'),im=x.createImageData(w,H),hz=Math.floor(H*.8);Object.assign(BG,{x,im,u:new Uint32Array(im.data.buffer),w,H,hz,SC});
+ let sd=11;const r=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ BG.far=[...Array(w)].map((_,i)=>Math.round(hz-18*SC+Math.sin(i*.045/SC+1)*8*SC+Math.sin(i*.13/SC)*2*SC));
+ const T=4,ys=[...Array(w)].map((_,i)=>{const c=Math.floor(i/T);return hz+T*Math.round(Math.sin(c*.33)*1.2+Math.sin(c*.81+1)*.6)});BG.ys=ys;BG.tex=new Uint8Array(w*H);
+ for(let i=0;i<w;i++)for(let j=ys[i];j<H;j++){const d=j-ys[i],q=(hsh(i,j)*100)|0;BG.tex[j*w+i]=d<1?1:d<3?2:(q<9?4:q<15?5:3)}
+ const fo=BG.fo=new Uint8Array(w*H),fset=(a,b,v)=>{if(a>=0&&a<w&&b>=0&&b<H&&b<ys[a]+2)fo[b*w+a]=v};
+ const tr2=(cx,cy,rx,ry,id,hi,pine)=>{if(pine){const h2=Math.round(ry*2.4);for(let q=0;q<h2;q++){const wd=Math.round(q/h2*rx);for(let i=-wd;i<=wd;i++)fset(cx+i,Math.round(cy-ry*1.4+q),i<-wd*.35?hi:id)}}
+  else for(let j=-ry;j<=ry;j++)for(let i=-rx;i<=rx;i++)if(i*i/(rx*rx)+j*j/(ry*ry)<=1+(vn((cx+i)/2,(cy+j)/2)-.5)*.35)fset(cx+i,cy+j,(i+j*1.3<-rx*.35&&vn((cx+i)/2.4,(cy+j)/2.4)>.45)?hi:id)};
+ for(let a=-8;a<w+8;a+=Math.round((5+r()*4)*SC*.7))tr2(a,hz-Math.round((9+r()*5)*SC),Math.round((5+r()*3)*SC),Math.round((4+r()*3)*SC),1,5,r()<.25);
+ for(let a=-8;a<w+8;a+=Math.round((4+r()*4)*SC*.7))tr2(a,hz-Math.round((2+r()*3)*SC),Math.round((5+r()*3)*SC),Math.round((4+r()*3)*SC),2,3,r()<.3);
+ for(let a=0;a<w;a++){let on=0;for(let b=0;b<H&&b<ys[a]+2;b++){const v=fo[b*w+a];if(v)on=v==3?2:v==5?1:v;else if(on)fo[b*w+a]=on;if(fo[b*w+a]==2&&hsh(a,b+9)<.07)fo[b*w+a]=4}}
+ const U=Math.min(w>240?110:88,Math.round(w*.82)),td=new Uint8Array(U*U),st=(a,b,v)=>{a=Math.round(a);b=Math.round(b);if(a>=0&&a<U&&b>=0&&b<U)td[b*U+a]=v};
+ const bz=(t,a,b,c,d)=>(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d;
+ for(let q=0;q<=1;q+=.5/U){const a=bz(q,.58,.62,.2,.42)*U,b=bz(q,.98,.78,.7,.46)*U,hw=(.09-.05*q)*U;for(let j=-hw;j<=hw;j++)for(let i=-hw;i<=hw;i++)if(i*i+j*j<=hw*hw){const pa=Math.round(a+i),pb=Math.round(b+j),v=.5-i/hw*.35+(vn(pa/2.2,pb/2.2)-.5)*.5;st(pa,pb,v<.42?1:v<.72?2:3)}}
+ [[.58,.97,.12,.995],[.6,.97,.96,.985]].forEach(([x0,y0,x1,y1])=>{for(let q=0;q<=1;q+=.4/U){const a=(x0+(x1-x0)*q)*U,b=(y0+(y1-y0)*q)*U-Math.sin(q*3)*2,hw=(3.4-2.6*q)*U/88;for(let j=-hw;j<=hw;j++)for(let i=-hw;i<=hw;i++)if(i*i+j*j<=hw*hw)st(a+i,b+j,hsh(i+a,j+b)<.15?3:1)}});
+ [[.26,.30,.20,.15],[.45,.20,.22,.17],[.68,.28,.24,.20],[.62,.12,.15,.10],[.16,.38,.11,.08],[.35,.45,.15,.10],[.5,.4,.24,.17],[.8,.5,.14,.11]].sort((p,q)=>p[1]-q[1]||0).forEach(([fx,fy,frx,fry])=>{const cx=fx*U,cy=fy*U,rx=frx*U,ry=fry*U;
+  for(let j=Math.floor(cy-ry*1.4);j<=cy+ry*1.4;j++)for(let i=Math.floor(cx-rx*1.4);i<=cx+rx*1.4;i++){const dx=(i-cx)/rx,dy=(j-cy)/ry,e=1+(vn(i*.3,j*.3)-.5)*.4;if(dx*dx+dy*dy>e*e)continue;
+   const l=.5+.5*(-dx*.35-dy*.75),cl=vn(i/2.6+7,j/2.6),dt=vn(i/1.3,j/1.3);let v=l*.62+cl*.34+(dt-.5)*.2;if(dy>.62)v-=.25;if(dy<-.55&&cl>.5)v+=.2;
+   st(i,j,v<.28?1:v<.46?2:v<.62?3:v<.78?4:v<.9?5:6)}});
+ for(let j=0;j<U;j++)for(let i=0;i<U;i++){const v=td[j*U+i];if(v>=2&&v<=4&&hsh(i+5,j+3)<.012)td[j*U+i]=6;if(v>=2&&v<=3&&vn(i/2,j/2+30)>.86)td[j*U+i]=1}
+ for(let i=0;i<40;i++){const bx=Math.round((.22+hsh(i,3)*.7)*U),hh=2+Math.floor(hsh(i,4)*5);for(let k=0;k<hh;k++)st(bx,U-1-k,k>hh-3?8:7)}
+ const colW=Math.round(640/S),mg=(w-colW)/2,bx0=mg>U*.8?Math.round(mg/2+.13*U):Math.round(w*.3);BG.tree={U,d:td,x:Math.round(bx0-.58*U),y:ys[Math.min(w-1,bx0)]+3-U};
+ BG.stars=[...Array(Math.floor(w*hz/50))].map(()=>{const a=Math.acos(1-2*r()),am=.04+r()*.26;return[a/6.2832,.04+r()*.81+Math.sin(a)*am,am,r(),r()*6]});
+ BG.clouds=[...Array(Math.max(3,Math.min(8,Math.floor(w/45))))].map(()=>({x:r()*w,y:H*.06+r()*H*.34,s:(.7+r()*.7)*SC*Math.max(1,Math.min(1.8,w/130)),v:.6+r()*.8}));
+ BG.blades=[...Array(Math.floor(w/1.6))].map(()=>{const x0=Math.floor(r()*w);return{x:x0,y:ys[x0]-1,h:Math.max(2,Math.round((2+r()*3)*SC*.7)),ph:r()*6,f:r()<.1?Math.floor(r()*3):-1}});
+ BG.ff=[0,1,2].map(i=>({cx:w*(.3+.25*i),cy:hz-(10+i*6)*SC,R:(5+i*2)*SC,ph:i*2.1,sp:.55+i*.12}))}
+function bgFrame(n){requestAnimationFrame(bgFrame);const B=BG,FF=B.diff>0;if(document.hidden||n-B.last<(FF?33:66))return;const dt=Math.min(.12,(n-B.last)/1000);B.last=n;B.pck=B.ck;
+ if(FF){const st=Math.min(B.diff,dt*8);B.ck=(B.ck+st)%24;B.diff-=st;B.adv+=st;if(B.flip>=0&&B.adv>=B.flip){B.flip=-1;theme(B.dark)}}
+ else if(RM&&!B.dirty)return;
+ B.dirty=0;B.t+=dt;B.gt-=dt;if(B.gt<=0){B.gust=1;B.gt=10+Math.random()*12}B.gust*=Math.pow(.5,dt);B.wind=.2+.08*Math.sin(B.t*.3)+B.gust*.45;
+ const {u,w,H,hz,ck,t,wind,SC}=B,sun=Math.sin((ck-6)/12*Math.PI),dl=clamp(sun*2+.3),nf=clamp(-sun*5-.2),P=(a,b,c)=>{a=Math.round(a);b=Math.round(b);if(a>=0&&a<w&&b>=0&&b<H)u[b*w+a]=c},Q=(a,b,c)=>{for(let i=0;i<SC;i++)for(let j=0;j<SC;j++)P(a+i,b+j,c)};
+ let k=0;while(k<KF.length-2&&ck>=KF[k+1][0])k++;const f=(ck-KF[k][0])/(KF[k+1][0]-KF[k][0]),sk=KF[k][1].map((c,i)=>lerp(c,KF[k+1][1][i],f)),s4=sk[4];
+ for(let j=0;j<H;j++){const q=Math.min(j/hz,.999)*4,b=Math.floor(q),c=PK(lerp(sk[b],sk[b+1],q-b));for(let i=0;i<w;i++)u[j*w+i]=c}
+ const cx=w/2,rx=w*.62,yb=hz*.52,ry=hz*.38,Z=Math.max(1,Math.min(2,w/130));
+ {const sp=Math.max(.014,((ck-B.pck+24)%24)/24*2.2),ramp=[C.sw,C.sw,C.sd,C.sd,C.sd,C.dim,C.dim,C.dim,C.dim],pos=(bs,am,s)=>{s=((s%1)+1)%1;if(s>=.5)return null;const a=s*Math.PI*2;return[cx-Math.cos(a)*rx,hz*(bs-Math.sin(a)*am)]};
+  B.stars.forEach(([p0,bs,am,br,ph])=>{if(br>=nf||(!FF&&Math.sin(t*1.2+ph)<-.5))return;const s0=ck/24+p0;
+   if(FF)for(let q=0;q<9;q++){const p=pos(bs,am,s0-sp*q/8);if(p)P(p[0],p[1],ramp[q])}
+   else{const p=pos(bs,am,s0);if(!p)return;P(p[0],p[1],C.sw);if(br>.8)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([i,j])=>P(p[0]+i,p[1]+j,C.sd))}})}
+ const dc=(x0,y0,r,c)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+1)P(x0+i,y0+j,c)};
+ const body=(c,ff)=>{const m=a=>PK(lerp(s4,a,ff));
+  if(c>5&&c<19){const a=(c-6)/12*Math.PI,sx=Math.round(cx-Math.cos(a)*rx),sy=Math.round(yb-Math.sin(a)*ry),R=Math.round(7*SC*Z);dc(sx,sy,R+1,m([255,190,70]));dc(sx,sy,R-2,m([255,232,110]));
+   for(let q=0;q<8;q++){const g=q*Math.PI/4+t*.1;for(let d=R+3;d<=R+5;d++)P(sx+Math.cos(g)*d,sy+Math.sin(g)*d,m([255,200,90]))}}
+  const u2=((c+6)%24)/12;if(u2<=1.05){const a=u2*Math.PI,mx=Math.round(cx-Math.cos(a)*rx),my=Math.round(yb-Math.sin(a)*ry),R=Math.round(6*SC*Z);dc(mx,my,R,m([170,190,232]));dc(mx,my,R-1,m([234,241,255]));
+   [[-2,-1],[2,1],[0,3]].forEach(([i,j])=>dc(mx+Math.round(i*SC*Z),my+Math.round(j*SC*Z),Math.max(1,Math.round(Z)),m([196,208,238])))}};
+ if(FF){const dk=((ck-B.pck)%24+24)%24;for(let g=0;g<=12;g++)body((B.pck+dk*g/12)%24,.1+.9*g/12)}else body(ck,1);
+ const wk=clamp(1-Math.abs(ck-18)/1.6)+clamp(1-Math.abs(ck-6)/1.6),ctA=lerp(lerp([60,56,120],[255,255,255],dl),[255,180,138],clamp(wk)*.5),cbA=lerp(lerp([40,38,92],[196,222,240],dl),[240,150,130],clamp(wk)*.5);
+ const cl=(c,dx,ct,cb)=>[[0,0,7,3],[-5,1,4,2],[5,1,5,2],[2,-2,4,2]].forEach(([a,b,r1,r2])=>{const RX=Math.round(r1*c.s),RY=Math.max(1,Math.round(r2*c.s));for(let j=-RY;j<=RY;j++)for(let i=-RX;i<=RX;i++)if(i*i/(RX*RX)+j*j/(RY*RY)<=1)P(c.x+dx+a*c.s+i,c.y+b*c.s+j,j==RY?cb:ct)});
+ B.clouds.forEach(c=>{c.x+=((1.2+wind*2.5)*c.v*SC+(FF?70*c.v*SC:0))*dt;if(c.x>w+26*SC)c.x=-26*SC;if(FF)for(let q=8;q>=1;q--){const g=1-q/9;cl(c,-q*3*SC,PK(lerp(sk[2],ctA,g)),PK(lerp(sk[2],cbA,g)))}cl(c,0,PK(ctA),PK(cbA))});
+ B.bt-=dt;if(B.bt<=0&&dl>.6){B.bt=25+Math.random()*20;const y=H*(.1+Math.random()*.25);for(let i=0,m=3+Math.floor(Math.random()*3);i<m;i++)B.birds.push({x:-4-i*7*SC,y:y+(i%2*3-i)*SC,ph:Math.random()*6})}
+ B.birds=B.birds.filter(b=>b.x<w+8*SC);B.birds.forEach(b=>{b.x+=(4+wind*2)*SC*dt;const yy=b.y+Math.sin(t*1.5+b.ph)*1.5;(Math.floor(t*6+b.ph)%2?[[-2,-1],[-1,0],[0,1],[1,0],[2,-1]]:[[-2,1],[-1,0],[0,-1],[1,0],[2,1]]).forEach(([i,j])=>Q(b.x+i*SC,yy+j*SC,C.bird))});
+ B.st-=dt;if(B.st<=0&&nf>.6&&!FF){B.st=25+Math.random()*25;B.shoot={x:w*(.2+Math.random()*.6),y:H*(.05+Math.random()*.2),l:0}}
+ if(B.shoot){const s=B.shoot;s.l+=dt;for(let i=0;i<18;i++){const q=s.l*60-i;P(s.x+q*.9,s.y+q*.4,i==0?C.sw:i<8?C.sd:C.dim)}if(s.l>.9)B.shoot=null}
+ const mx2=(D,N)=>D.map((c,i)=>PK(lerp(N[i],c,dl))),FP=mx2(DF,NF),TP=mx2(DG,NG),TC=mx2(DT,NT),hc=PK(lerp([14,20,46],[112,170,196],dl));
+ for(let i=0;i<w;i++)for(let j=B.far[i];j<H;j++)u[j*w+i]=hc;
+ for(let i=0;i<w;i++)for(let j=0;j<H;j++){const v=B.fo[j*w+i];if(v)u[j*w+i]=FP[v]}
+ for(let i=0;i<w;i++)for(let j=B.ys[i];j<H;j++)u[j*w+i]=TP[B.tex[j*w+i]];
+ {const Tr=B.tree,sh=Math.floor(t*1.3);TC[7]=TP[2];TC[8]=TP[1];for(let j=0;j<Tr.U;j++)for(let i=0;i<Tr.U;i++){let v=Tr.d[j*Tr.U+i];if(!v)continue;if(v>=5&&v<=6&&(i*31+j*17+sh*7)%11==0)v--;P(Tr.x+i,Tr.y+j,TC[v])}}
+ if(nf>.4&&!FF)B.ff.forEach(o=>{const a=o.cx+Math.cos(t*o.sp+o.ph)*o.R,b=o.cy+Math.sin(t*o.sp+o.ph)*o.R*.6;Q(a,b,C.fly);P(a-1,b,C.flyd);P(a+SC,b,C.flyd)});
+ const fl=[PK(lerp([110,40,40],[224,83,74],dl)),PK(lerp([110,100,40],[240,208,72],dl)),PK(lerp([120,120,130],[255,255,255],dl))];
+ B.blades.forEach(b=>{for(let k2=0;k2<b.h;k2++){const q=k2/b.h,o2=Math.round((wind*1.2+Math.sin(t*1.1+b.ph+b.x*.12)*.4)*q*q);P(b.x+o2,b.y-k2,k2==b.h-1&&b.f>=0?fl[b.f]:TP[k2?1:2])}});
+ if(B.gust>.25&&dl>.3&&B.leaves.length<5&&Math.random()<.12)B.leaves.push({x:-2,y:hz-14*SC+Math.random()*10*SC,p:Math.random()*6,c:Math.random()<.5?C.lf1:C.lf2});
+ B.leaves=B.leaves.filter(l=>l.x<w+3);B.leaves.forEach(l=>{l.x+=(5+wind*8)*SC*dt;l.y+=Math.sin(t*5+l.p)*.35;Q(l.x,l.y,l.c)});
+ if(FF){const sl=PK(lerp(sk[3],[255,255,255],.3));for(let q=0;q<10;q++){const y=Math.floor(Math.random()*hz),x0=Math.floor(Math.random()*w),L=Math.round((10+Math.random()*20)*SC);for(let i=0;i<L;i++)P(x0+i,y,sl)}}
+ B.x.putImageData(B.im,0,0)}
+function bgGo(d){const B=BG;B.dark=d;const base=d?0:12,diff=((base-B.ck)%24+24)%24;if(diff<.01){B.diff=0;B.ck=base;theme(d);B.dirty=1;return}
+ B.diff=diff;B.adv=0;const fd=(((d?19:6.5)-B.ck)%24+24)%24;if(fd>=diff){B.flip=-1;theme(d)}else B.flip=fd}
+function bgInit(){const B=BG;B.dark=isDark();B.ck=B.dark?0:12;bgSize();$('#th').onclick=()=>bgGo(!B.dark);
+ addEventListener('resize',()=>{bgSize();B.dirty=1});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',e=>bgGo(e.matches));requestAnimationFrame(bgFrame)}
+render();bgInit();
+
+</script>
+
+
+</body></html>
