@@ -109,6 +109,7 @@ function bgSize(){const cv=$('#bg'),S=3,SC=6/S,w=Math.ceil(innerWidth/S),H=Math.
  BG.stars=[...Array(Math.floor(w*hz/50))].map(()=>{const a=Math.acos(1-2*r()),am=.04+r()*.26;return[a/6.2832,.04+r()*.81+Math.sin(a)*am,am,r(),r()*6]});
  BG.clouds=[...Array(Math.max(3,Math.min(8,Math.floor(w/45))))].map(()=>({x:r()*w,y:H*.06+r()*H*.34,s:(.7+r()*.7)*SC*Math.max(1,Math.min(1.8,w/130)),v:.6+r()*.8}));
  BG.blades=[...Array(Math.floor(w/1.6))].map(()=>{const x0=Math.floor(r()*w);return{x:x0,y:ys[x0]-1,h:Math.max(2,Math.round((2+r()*3)*SC*.7)),ph:r()*6,f:r()<.1?Math.floor(r()*3):-1}});
+ BG.field=[...Array(Math.floor(w*(H-hz)/9))].map(()=>{const x0=Math.floor(r()*w),y0=ys[x0]+1+Math.floor(Math.pow(r(),.8)*(H-ys[x0]-2)),q=(y0-ys[x0])/(H-ys[x0]);return{x:x0,y:y0,h:Math.max(2,Math.round((2+q*4+r()*2)*SC*.55)),wd:q>.55?2:1,ph:r()*6,c:Math.floor(r()*3),f:r()<.03?Math.floor(r()*3):-1}}).sort((a,b)=>a.y-b.y);
  BG.ff=[0,1,2].map(i=>({cx:w*(.3+.25*i),cy:hz-(10+i*6)*SC,R:(5+i*2)*SC,ph:i*2.1,sp:.55+i*.12}))}
 function bgFrame(n){requestAnimationFrame(bgFrame);const B=BG,FF=B.diff>0;if(document.hidden||n-B.last<(FF?33:66))return;const dt=Math.min(.12,(n-B.last)/1000);B.last=n;B.pck=B.ck;
  if(FF){const st=Math.min(B.diff,dt*8);B.ck=(B.ck+st)%24;B.diff-=st;B.adv+=st;if(B.flip>=0&&B.adv>=B.flip){B.flip=-1;theme(B.dark)}}
@@ -140,7 +141,10 @@ function bgFrame(n){requestAnimationFrame(bgFrame);const B=BG,FF=B.diff>0;if(doc
  for(let i=0;i<w;i++)for(let j=B.far[i];j<H;j++)u[j*w+i]=hc;
  for(let i=0;i<w;i++)for(let j=0;j<H;j++){const v=B.fo[j*w+i];if(v)u[j*w+i]=FP[v]}
  for(let i=0;i<w;i++)for(let j=B.ys[i];j<H;j++)u[j*w+i]=TP[B.tex[j*w+i]];
+ const fl2=[PK(lerp([110,40,40],[224,83,74],dl)),PK(lerp([110,100,40],[240,208,72],dl)),PK(lerp([120,120,130],[255,255,255],dl))],gb=b=>{for(let k2=0;k2<b.h;k2++){const q=k2/b.h,o2=Math.round((wind*1.2+Math.sin(t*1.1+b.ph+b.x*.12)*.45)*q*q*Math.min(1.5,b.h/4)),col=k2==b.h-1&&b.f>=0?fl2[b.f]:k2<b.h*.35?TP[4]:q>.75?TP[b.c==1?5:1]:TP[b.c==2?5:2];for(let d=0;d<b.wd;d++)P(b.x+o2+d,b.y-k2,col)}};
+ const tb=B.tree.y+B.tree.U-3;B.field.forEach(b=>{if(b.y<tb)gb(b)});
  {const Tr=B.tree,sh=Math.floor(t*1.3);TC[7]=TP[2];TC[8]=TP[1];for(let j=0;j<Tr.U;j++)for(let i=0;i<Tr.U;i++){let v=Tr.d[j*Tr.U+i];if(!v)continue;if(v>=5&&v<=6&&(i*31+j*17+sh*7)%11==0)v--;P(Tr.x+i,Tr.y+j,TC[v])}}
+ B.field.forEach(b=>{if(b.y>=tb)gb(b)});
  if(nf>.4&&!FF)B.ff.forEach(o=>{const a=o.cx+Math.cos(t*o.sp+o.ph)*o.R,b=o.cy+Math.sin(t*o.sp+o.ph)*o.R*.6;Q(a,b,C.fly);P(a-1,b,C.flyd);P(a+SC,b,C.flyd)});
  const fl=[PK(lerp([110,40,40],[224,83,74],dl)),PK(lerp([110,100,40],[240,208,72],dl)),PK(lerp([120,120,130],[255,255,255],dl))];
  B.blades.forEach(b=>{for(let k2=0;k2<b.h;k2++){const q=k2/b.h,o2=Math.round((wind*1.2+Math.sin(t*1.1+b.ph+b.x*.12)*.4)*q*q);P(b.x+o2,b.y-k2,k2==b.h-1&&b.f>=0?fl[b.f]:TP[k2?1:2])}});
