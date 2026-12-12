@@ -2,12 +2,12 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <title>My Profile</title>
-<!-- To change the text, edit the JSON in the script tag with id="data" below. -->
+<!-- Your text is stored in data.json once you save from the page. The JSON in the script tag with id="data" is the starting copy. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#cfeefb;--card:rgba(255,255,255,.86);--ink:#221a3a;--mut:#4f4775;--acc:#8f6bff;--line:rgba(34,26,58,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14102f;--card:rgba(34,28,66,.88);--ink:#f1ecff;--mut:#a79fcf;--acc:#a98bff;--line:rgba(241,236,255,.22);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14102f;--card:rgba(34,28,66,.88);--ink:#f1ecff;--mut:#a79fcf;--acc:#a98bff;--line:rgba(241,236,255,.22);color-scheme:dark}
+:root{--bg:#cfeefb;--halo:#f2faff;--veil:rgba(236,246,255,.55);--card:rgba(255,255,255,.86);--ink:#120d28;--mut:#2f2858;--acc:#8f6bff;--line:rgba(34,26,58,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14102f;--halo:#04040e;--veil:rgba(6,8,26,.55);--card:rgba(34,28,66,.88);--ink:#f6f2ff;--mut:#d2ccf2;--acc:#a98bff;--line:rgba(241,236,255,.22);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14102f;--halo:#04040e;--veil:rgba(6,8,26,.55);--card:rgba(34,28,66,.88);--ink:#f6f2ff;--mut:#d2ccf2;--acc:#a98bff;--line:rgba(241,236,255,.22);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
@@ -16,7 +16,7 @@ main{padding:0 14px 40px}
 .btn,button{background:var(--acc);color:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--ink);text-decoration:none;display:inline-block;margin:0 0 0 6px}
 button.alt{background:var(--card);color:var(--ink)}
 button:active{transform:translateY(3px);box-shadow:none}
-.card{position:relative;max-width:640px;margin:8px auto 24px;padding:22px 8px;text-shadow:1px 0 var(--bg),-1px 0 var(--bg),0 1px var(--bg),0 -1px var(--bg)}
+.card{position:relative;max-width:640px;margin:8px auto 24px;padding:22px 8px;text-shadow:-2px 0 var(--halo),2px 0 var(--halo),0 -2px var(--halo),0 2px var(--halo),-1px -1px var(--halo),1px -1px var(--halo),-1px 1px var(--halo),1px 1px var(--halo),0 0 8px var(--halo);isolation:isolate}
 .pill{position:absolute;top:16px;right:16px;display:flex;gap:6px;align-items:center;border:2px solid var(--ink);border-radius:20px;padding:3px 10px;font:700 12px system-ui;background:var(--card)}
 .pill i{width:8px;height:8px;border-radius:50%;background:#2ecc71}
 .row{display:flex;justify-content:flex-start;margin-top:34px;min-height:36px}
@@ -39,15 +39,14 @@ body{overflow-x:hidden}
 .card{margin-top:0}
 @keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) translateY(-3px)}75%{transform:rotate(6deg)}}
 .wig{animation:wig .3s 3;transform-origin:left center}
+.card::before{content:"";position:absolute;inset:-6px -12px;background:var(--veil);filter:blur(16px);z-index:-1;border-radius:28px;pointer-events:none}
 #bg{position:fixed;left:0;top:0;image-rendering:pixelated;z-index:-1;pointer-events:none}
 .btn,button{text-shadow:none}
 </style>
-<style>artifact-sync,artifact-local{display:contents}#bg{position:fixed;left:0;top:0;image-rendering:pixelated;z-index:-1;pointer-events:none}
-.btn,button{text-shadow:none}
-</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
+</head>
 <body>
-<canvas id="bg" width="88" height="161" style="width: 352px; height: 644px;"></canvas>
-<header class="top"><b>MY PROFILE</b><span><button class="alt" id="th" type="button">Dark / Light</button></span></header>
+<canvas id="bg" width="160" height="90"></canvas>
+<header class="top"><b>MY PROFILE</b><span><button class="alt" id="th" type="button">Dark / Light</button><button id="ed" type="button" hidden>Edit</button></span></header>
 <main><div id="app"></div></main>
 <script type="application/json" id="data">{"name":"JOSHUA","tagline":"DRAINED_8941","status":"Available","about":"Working, Studying, Developing Games, Learning for my Future.\n\nI'd like to relax...","skills":["Student","Programmer","Game Developer","Cat lover"],"details":[{"k":"Role","v":"Student"},{"k":"Age","v":"18"},{"k":"Timezone","v":"UTC+ 8"},{"k":"Joined","v":"2020"}],"projects":[{"title":"First Project","desc":"I'm making a roblox game for now, its a dodgeball game but local one."}],"links":[{"label":"Email me","url":"mailto: soulfulmars8941@gmail.com"},{"label":"Facebook","url":"https://www.fb.com/l/6lp1kJRRR"},{"label":"Roblox","url":""}]}</script>
 <script>
@@ -59,7 +58,7 @@ function h(tag,p,...k){const n=document.createElement(tag);for(const a in p)a=='
 const safe=u=>/^(https:\/\/|mailto:)/.test(u);
 let live,vis,visBox;
 function render(){const app=$('#app');app.replaceChildren();
- live=h('span',{},'1');vis=h('span',{},'0');visBox=h('div',{hidden:true},h('div',{class:'k'},'Profile views'),vis);
+ live=h('span',{},CNT.v);vis=h('span',{},CNT.u);visBox=h('div',{hidden:true},h('div',{class:'k'},'Profile views'),vis);
  const cell=(k,v)=>h('div',{},h('div',{class:'k'},k),v);
  const first=D.links.find(l=>safe(l.url));
  app.append(h('section',{class:'card'},
@@ -68,7 +67,7 @@ function render(){const app=$('#app');app.replaceChildren();
   h('h1',{},D.name),h('div',{class:'handle'},'@'+D.tagline.replace(/^@/,'')),
   h('div',{class:'chips'},D.skills.map(s=>h('span',{class:'chip'},s))),
   h('div',{class:'box'},h('div',{class:'k'},'About me'),h('p',{},D.about)),
-  h('div',{class:'box grid'},D.details.map(d=>cell(d.k,d.v))),
+  h('div',{class:'box grid'},D.details.map(d=>cell(d.k,d.v)),cell('Profile views',live),cell('Visitors',vis)),
   h('div',{class:'k'},'Projects'),h('ul',{},D.projects.map(p=>h('li',{},h('b',{},p.title),p.desc?' — '+p.desc:''))),
   h('div',{class:'k'},'Links'),h('ul',{},D.links.map(l=>h('li',{},safe(l.url)?h('a',{href:l.url,target:'_blank',rel:'noopener noreferrer'},l.label):l.label)))));}
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lerp=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f),clamp=v=>Math.max(0,Math.min(1,v));
@@ -156,7 +155,48 @@ function bgGo(d){const B=BG;B.dark=d;const base=d?0:12,diff=((base-B.ck)%24+24)%
  B.diff=diff;B.adv=0;const fd=(((d?19:6.5)-B.ck)%24+24)%24;if(fd>=diff){B.flip=-1;theme(d)}else B.flip=fd}
 function bgInit(){const B=BG;B.dark=isDark();B.ck=B.dark?0:12;bgSize();$('#th').onclick=()=>bgGo(!B.dark);
  addEventListener('resize',()=>{bgSize();B.dirty=1});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',e=>bgGo(e.matches));requestAnimationFrame(bgFrame)}
-render();bgInit();
+const CNT={v:'…',u:'…'};
+function counters(){const NS='pxprofile-k7p2x9m4',API='https://api.counterapi.dev/v1/'+NS+'/',ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+ if(location.search.indexOf('me')>-1)ls('pv_me','1');
+ const me=ls('pv_me')=='1',num=d=>{const v=d&&(d.count!==undefined?d.count:d.value!==undefined?d.value:d.up_count);return v!==undefined&&isFinite(+v)?+v:null},
+ call=(name,up)=>fetch(API+name+(up?'/up':'')).then(r=>r.status==404?{count:0}:r.json()).then(num);
+ const now=Date.now(),last=+ls('pv_last')||0,hitV=!me&&now-last>6*3600e3,hitU=!me&&!ls('pv_seen');
+ const show=(key,p)=>p.then(n=>n==null?'–':n.toLocaleString()).catch(()=>'–').then(t=>{CNT[key]=t;(key=='v'?live:vis).textContent=t});
+ if(hitV)ls('pv_last',String(now));if(hitU)ls('pv_seen','1');
+ show('v',call('views',hitV));show('u',call('visitors',hitU))}
+const GH={cfg:()=>{try{return JSON.parse(localStorage.getItem('gh_cfg')||'null')}catch(e){return null}},put:c=>{try{localStorage.setItem('gh_cfg',JSON.stringify(c))}catch(e){}},del:()=>{try{localStorage.removeItem('gh_cfg');localStorage.removeItem('gh_draft')}catch(e){}}};
+async function ghSave(c,data){const url='https://api.github.com/repos/'+c.repo+'/contents/data.json',hd={Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'};
+ let sha;const r=await fetch(url,{headers:hd});if(r.ok)sha=(await r.json()).sha;else if(r.status!=404)throw new Error('GitHub says '+r.status+'. Check the repository name and the token.');
+ const p=await fetch(url,{method:'PUT',headers:hd,body:JSON.stringify({message:'Update profile',content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,1)))),sha})});
+ if(!p.ok)throw new Error('Could not save ('+p.status+'). The token needs Contents: Read and write.')}
+function setup(){const g=location.hostname.match(/^([^.]+)\.github\.io$/),def=g?g[1]+'/'+(location.pathname.split('/')[1]||g[1]+'.github.io'):'';
+ const repo=prompt('Your GitHub repository (yourname/yourrepo):',def),token=repo&&prompt('Paste your GitHub token:');
+ if(repo&&token){GH.put({repo:repo.trim(),token:token.trim()});history.replaceState(null,'',location.pathname)}}
+function initEdit(){if(/[?&]setup/.test(location.search))setup();const b=$('#ed');if(GH.cfg()){b.hidden=false;b.onclick=editor}}
+async function loadData(){try{let d=null;const dr=JSON.parse(localStorage.getItem('gh_draft')||'null');
+ if(GH.cfg()&&dr&&Date.now()-dr.t<6e5)d=dr.d;else{const r=await fetch('data.json?'+Date.now());if(r.ok)d=await r.json()}
+ if(d){D=Object.assign({status:'AVAILABLE',details:[]},d);render()}}catch(e){}}
+function editor(){const app=$('#app');app.replaceChildren();
+ const f={name:h('input',{value:D.name}),tag:h('input',{value:D.tagline}),st:h('input',{value:D.status}),about:h('textarea',{value:D.about}),
+  skills:h('input',{value:D.skills.join(', ')}),det:h('textarea',{value:D.details.map(d=>d.k+' | '+d.v).join('\n')}),
+  proj:h('textarea',{value:D.projects.map(p=>p.title+' | '+p.desc).join('\n')}),links:h('textarea',{value:D.links.map(l=>l.label+' | '+l.url).join('\n')})};
+ const msg=h('div',{class:'hint'});
+ const pairs=t=>t.value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf('|');return i<0?[s,'']:[s.slice(0,i).trim(),s.slice(i+1).trim()]});
+ const save=h('button',{type:'button',style:'margin:14px 6px 0 0',onclick:async()=>{
+  const nd={name:f.name.value.trim()||'YOUR NAME',tagline:f.tag.value.trim(),status:f.st.value.trim(),about:f.about.value.trim(),
+   skills:f.skills.value.split(',').map(s=>s.trim()).filter(Boolean),details:pairs(f.det).map(([k,v])=>({k,v})),
+   projects:pairs(f.proj).map(([title,desc])=>({title,desc})),links:pairs(f.links).map(([label,url])=>({label,url}))};
+  msg.textContent='Saving...';
+  try{await ghSave(GH.cfg(),nd);D=nd;try{localStorage.setItem('gh_draft',JSON.stringify({t:Date.now(),d:nd}))}catch(e){}msg.textContent='Saved! Visitors will see it in about a minute.';setTimeout(render,1800)}
+  catch(e){msg.textContent=e.message||'Could not save'}}},'Save');
+ const L=(t,el)=>[h('label',{},t),el];
+ app.append(h('section',{class:'card'},h('h1',{style:'font-size:20px;margin:0'},'Edit profile'),
+  ...L('NAME',f.name),...L('HANDLE',f.tag),...L('STATUS (top right pill)',f.st),...L('ABOUT ME',f.about),...L('BADGES (comma separated)',f.skills),
+  ...L('DETAILS (one per line: Label | value)',f.det),...L('PROJECTS (one per line: Title | description)',f.proj),...L('LINKS (one per line: Label | https://...)',f.links),
+  h('p',{class:'hint'},'The first link becomes the Contact button. Links must start with https:// or mailto:'),save,
+  h('button',{class:'alt',type:'button',style:'margin:14px 6px 0 0',onclick:()=>render()},'Cancel'),
+  h('button',{class:'alt',type:'button',style:'margin:14px 0 0',onclick:()=>{if(confirm('Remove editing from this device?')){GH.del();location.reload()}}},'Forget token'),msg))}
+render();bgInit();counters();initEdit();loadData();
 
 </script>
 
