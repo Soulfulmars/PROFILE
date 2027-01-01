@@ -1,14 +1,5 @@
 {
- "name": "JOSHUA",
- "tagline": "DRAINED_8941",
  "status": "Busy",
- "about": "I'd like to code particularly developing games and drawing sometimes.\n\nI'd love to somewhere if life and my body lets me. \n\nWith how life's been going, i think ill be dying young but hope to achieve my dream first before that.\n\nIm tired...",
- "skills": [
-  "Student",
-  "Programmer",
-  "Game Developer",
-  "Cat lover"
- ],
  "details": [
   {
    "k": "Role",
@@ -35,6 +26,15 @@
    "v": "Nothing"
   }
  ],
+ "name": "JOSHUA",
+ "tagline": "DRAINED_8941",
+ "about": "I'd like to code particularly developing games and drawing sometimes.\n\nI'd love to somewhere if life and my body lets me. \n\nWith how life's been going, i think ill be dying young but hope to achieve my dream first before that.\n\nIm tired...",
+ "skills": [
+  "Student",
+  "Programmer",
+  "Game Developer",
+  "Cat lover"
+ ],
  "projects": [
   {
    "title": "First Project",
@@ -53,6 +53,15 @@
   {
    "label": "Roblox",
    "url": ""
+  }
+ ],
+ "stories": [
+  {
+   "id": 1798787787701,
+   "t": 1798787787701,
+   "d": "2027-01-01",
+   "title": "Test",
+   "text": "Hello making story"
   }
  ]
 }
