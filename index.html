@@ -1,4 +1,4 @@
-
+<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
 <title>My Profile</title>
@@ -73,7 +73,7 @@ function render(){const app=$('#app');app.replaceChildren();if(location.hash=='#
   h('h1',{},D.name),h('div',{class:'handle'},'@'+D.tagline.replace(/^@/,'')),
   h('div',{class:'chips'},D.skills.map(s=>h('span',{class:'chip'},s))),
   h('div',{class:'box'},h('div',{class:'k'},'About me'),h('p',{},D.about)),
-  h('div',{class:'box grid'},D.details.map(d=>cell(d.k,d.v)),cell('Profile views',live),cell('Visitors',vis)),
+  h('div',{class:'box grid'},D.details.map(d=>cell(d.k,d.v)),OWN?[cell('Profile views',live),cell('Visitors',vis)]:''),
   h('div',{class:'k'},'Projects'),h('ul',{},D.projects.map(p=>h('li',{},h('b',{},p.title),p.desc?' — '+p.desc:''))),
   h('div',{class:'k'},'Links'),h('ul',{},D.links.map(l=>h('li',{},safe(l.url)?h('a',{href:l.url,target:'_blank',rel:'noopener noreferrer'},l.label):l.label)))));}
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lerp=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f),clamp=v=>Math.max(0,Math.min(1,v));
@@ -186,12 +186,14 @@ addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 const CNT={v:'…',u:'…'};
 function counters(){const NS='pxprofile-k7p2x9m4',API='https://api.counterapi.dev/v1/'+NS+'/',ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
  if(location.search.indexOf('me')>-1)ls('pv_me','1');
- const me=ls('pv_me')=='1',num=d=>{const v=d&&(d.count!==undefined?d.count:d.value!==undefined?d.value:d.up_count);return v!==undefined&&isFinite(+v)?+v:null},
+ const owner=!!GH.cfg(),me=owner||ls('pv_me')=='1',
+ num=d=>{const a=d||{},n=a.data||{},v=[a.count,a.value,a.up_count,n.up_count,n.count].find(x=>x!==undefined&&x!==null);return v!==undefined&&isFinite(+v)?+v:null},
  call=(name,up)=>fetch(API+name+(up?'/up':'')).then(r=>r.status==404?{count:0}:r.json()).then(num);
  const now=Date.now(),last=+ls('pv_last')||0,hitV=!me&&now-last>6*3600e3,hitU=!me&&!ls('pv_seen');
  const show=(key,p)=>p.then(n=>n==null?'–':n.toLocaleString()).catch(()=>'–').then(t=>{CNT[key]=t;(key=='v'?live:vis).textContent=t});
  if(hitV)ls('pv_last',String(now));if(hitU)ls('pv_seen','1');
- show('v',call('views',hitV));show('u',call('visitors',hitU))}
+ if(owner){show('v',call('views',false));show('u',call('visitors',false))}
+ else{if(hitV)call('views',true).catch(()=>0);if(hitU)call('visitors',true).catch(()=>0)}}
 const GH={cfg:()=>{try{return JSON.parse(localStorage.getItem('gh_cfg')||'null')}catch(e){return null}},put:c=>{try{localStorage.setItem('gh_cfg',JSON.stringify(c))}catch(e){}},del:()=>{try{localStorage.removeItem('gh_cfg');localStorage.removeItem('gh_draft')}catch(e){}}};
 async function ghSave(c,data){const url='https://api.github.com/repos/'+c.repo+'/contents/data.json',hd={Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'};
  let sha;const r=await fetch(url,{headers:hd});if(r.ok)sha=(await r.json()).sha;else if(r.status!=404)throw new Error('GitHub says '+r.status+'. Check the repository name and the token.');
